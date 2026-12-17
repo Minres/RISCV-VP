@@ -1,0 +1,3 @@
+perfetto
+tracex-parser>=3.0.1,<4
+intelhex>=2.3.0,<3

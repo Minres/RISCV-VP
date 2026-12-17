@@ -69,9 +69,12 @@
             "request": "launch",
             "name": "32bit VP with gdbserver",
             "cwd": "${workspaceRoot}",
-            "program": "${workspaceFolder}/build/Debug/src/riscv-vp",
-            "arguments": "--isa 'rv32gc_msu' -v INFO --disass -f fw/hello-world/hello.elf -g 10000",
-            "openGdbConsole": true
+            "program": "${workspaceFolder}/build/Release/src/riscv-vp",
+            "arguments": "--isa 'rv32imac_m' -v INFO -f fw/hello-world/hello.elf -g 10000",
+            "openGdbConsole": true,
+            "environment": {
+                "NO_DBT_RISE_DISABLE_FULL_REGISTER_LIST": "1"
+            }
         },
         {
             "type": "gdb",
@@ -79,7 +82,23 @@
             "name": "32bit VP",
             "cwd": "${workspaceRoot}",
             "program": "${workspaceFolder}/build/Debug/src/riscv-vp",
-            "arguments": "--isa 'rv32imac_mu' -v INFO -f fw/hello-world/hello.elf",
+            "arguments": "--isa 'rv32imac_mu_clic' -v INFO -f fw/hello-world/hello.elf",
+            "openGdbConsole": false,
+            "initCommands": [
+                "set breakpoint pending on",
+                "set breakpoint auto-hw on",
+                "set breakpoint always-inserted on",
+                "set output-radix 16"
+            ],
+            "verbose": false
+        },
+        {
+            "type": "gdb",
+            "request": "launch",
+            "name": "32bit VP with plugin",
+            "cwd": "${workspaceRoot}",
+            "program": "${workspaceFolder}/build/Debug/src/riscv-vp",
+            "arguments": "--isa 'rv32imac_m' -v INFO -f fw/hello-world/hello.elf --plugin ce:dbt-rise-riscv/contrib/instr/RV32IMAC_instr.yaml",
             "openGdbConsole": false,
             "initCommands": [
                 "set breakpoint pending on",
@@ -149,7 +168,7 @@
             "name": "RISCV-VP tcp_main.elf 32bit",
             "cwd": "${workspaceRoot}",
             "program": "${workspaceFolder}/build/Debug/src/riscv-vp",
-            "arguments": "-v INFO --isa rv32imac_mu -f ${workspaceFolder}/../ThreadX4TGFS/build/Debug32/tcp_demo.elf -m 0.05s",
+            "arguments": "-v INFO --isa rv32imac_mu -f ${workspaceFolder}/../ThreadX4TGFS/build/Debug32/tcp_demo.elf -m 0.12s",
             "openGdbConsole": false
         },
         {
